@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>Northstar — Banking simulation</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <section class="auth-screen" id="authView">
+    <div class="auth-story">
+      <div class="brand"><div class="brand-mark">N</div><div>Northstar<small>Digital banking</small></div></div>
+      <div class="story-copy">
+        <div class="eyebrow">A clearer view of your money</div>
+        <h1>Make every<br>move <span>count.</span></h1>
+        <p>A calm, simple place to keep track of your accounts and everyday activity.</p>
+        <div class="demo-pill"><i></i> Educational banking simulation</div>
+      </div>
+      <div class="story-foot">Portfolio demo only. No real money or financial services.</div>
+    </div>
+    <div class="auth-panel-wrap">
+      <div class="auth-panel">
+        <div class="brand mobile-brand"><div class="brand-mark">N</div><div>Northstar<small>Digital banking</small></div></div>
+        <div class="eyebrow green">WELCOME TO NORTHSTAR</div>
+        <h2 id="authHeading">Good to see you.</h2>
+        <p class="auth-sub" id="authSub">Sign in to your banking workspace.</p>
+        <div class="tabs" role="tablist" aria-label="Account access">
+          <button class="tab active" type="button" data-auth-tab="login">Sign in</button>
+          <button class="tab" type="button" data-auth-tab="register">Create account</button>
+        </div>
+        <form id="loginForm">
+          <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+          <button class="primary full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <form id="registerForm" class="hidden">
+          <div class="field"><label for="registerName">Full name</label><input id="registerName" autocomplete="name" minlength="2" maxlength="120" required></div>
+          <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="registerPhone">Phone <em>(optional)</em></label><input id="registerPhone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="registerPassword">Password <em>(12+ characters)</em></label><input id="registerPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
+          <button class="primary full" type="submit">Create customer profile <span>→</span></button>
+        </form>
+        <p class="auth-note">For learning and portfolio use only. This simulation does not process real funds.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell hidden" id="appView">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div class="brand-copy">Northstar<small>Digital banking</small></div></div>
+      <div class="side-label">Workspace</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span><span class="nav-text">Overview</span></a>
+      <a class="nav-link" href="#accounts"><span class="nav-icon">▤</span><span class="nav-text">My accounts</span></a>
+      <a class="nav-link" href="#activity"><span class="nav-icon">↗</span><span class="nav-text">Activity</span></a>
+      <div class="side-bottom"><div class="side-label">About</div><div class="demo-card"><strong><i></i> Simulation mode</strong>Balances and transactions are educational examples only.</div></div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div class="crumb">Workspace <b>/</b> Overview</div>
+        <div class="top-right"><div class="secure-label"><i></i> Secure session</div><div class="avatar" id="avatar">NS</div><button class="logout" id="logoutButton" type="button">Sign out</button></div>
+      </header>
+      <div class="content">
+        <div class="welcome-row">
+          <div><div class="eyebrow muted">YOUR FINANCIAL SNAPSHOT</div><h1>Good day, <span id="customerName">there</span>.</h1><p>Here’s what’s happening with your accounts.</p></div>
+          <div class="date-chip" id="todayLabel"></div>
+        </div>
+        <section class="stats" aria-label="Account summary">
+          <div class="stat-card primary-stat"><div class="stat-label">Total balance <span>◌</span></div><div class="stat-value" id="totalBalance">—</div><div class="stat-hint" id="balanceHint">Across your active accounts</div></div>
+          <div class="stat-card"><div class="stat-label">Accounts <span>▤</span></div><div class="stat-value" id="accountCount">0</div><div class="stat-hint">Savings accounts</div></div>
+          <div class="stat-card"><div class="stat-label">Recent activity <span>↗</span></div><div class="stat-value" id="activityCount">0</div><div class="stat-hint">Transactions shown</div></div>
+        </section>
+        <section class="content-grid">
+          <div class="panel" id="accounts">
+            <div class="panel-head"><div><h2>Your accounts</h2><p>Balances update after each transaction.</p></div><button class="text-button" id="openAccountButton" type="button">+ Open account</button></div>
+            <div class="account-list" id="accountList"></div>
+          </div>
+          <div class="panel action-panel">
+            <div class="panel-head"><div><h2>Move money</h2><p>Deposit or withdraw from your account.</p></div><span class="panel-symbol">↗</span></div>
+            <div class="action-tabs" role="tablist" aria-label="Money action"><button class="action-tab active" type="button" data-movement="deposit">Deposit</button><button class="action-tab" type="button" data-movement="withdraw">Withdraw</button></div>
+            <form class="action-form" id="movementForm">
+              <div class="field"><label for="accountSelect">From account</label><select id="accountSelect" required></select></div>
+              <div class="field"><label for="amountInput">Amount</label><input id="amountInput" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+              <div class="field"><label for="descriptionInput">Note <em>(optional)</em></label><input id="descriptionInput" maxlength="500" placeholder="What is this for?"></div>
+              <p class="action-help" id="actionHelp">Add funds to your selected account.</p>
+              <button class="primary full" id="movementButton" type="submit">Continue to deposit <span>→</span></button>
+            </form>
+          </div>
+        </section>
+        <section class="panel activity" id="activity">
+          <div class="panel-head"><div><h2>Recent activity</h2><p>Your latest account transactions.</p></div><span class="latest">LATEST 20</span></div>
+          <div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>TRANSACTION</th><th>ACCOUNT</th><th>DATE</th><th>AMOUNT</th><th>BALANCE</th></tr></thead><tbody id="activityRows"></tbody></table></div>
+          <div class="empty-state hidden" id="emptyActivity">No activity yet. Deposits and withdrawals will appear here.</div>
+        </section>
+        <div class="footer-note">Northstar banking simulation · Educational use only · No real funds</div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

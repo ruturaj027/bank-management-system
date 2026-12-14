@@ -1,4 +1,4 @@
-# Banking Management System
+# Bank Management System
 
 An educational banking simulation built with Python, FastAPI, SQLAlchemy, MySQL, and a small HTML/CSS/JavaScript dashboard.
 
